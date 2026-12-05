@@ -4603,6 +4603,22 @@
    "role": "analyzed",
    "confidence": 1.0,
    "input_mode": "fulltext_methods"
+  },
+  {
+   "paper_id": "doi:10.1007/s11701-026-04291-8",
+   "exposure": "surgery_procedures",
+   "outcome": "surgery_procedures",
+   "role": "analyzed",
+   "confidence": 1.0,
+   "input_mode": "abstract_only"
+  },
+  {
+   "paper_id": "doi:10.1021/ehp.6c00307",
+   "exposure": "environmental_exposure",
+   "outcome": "injury_accident",
+   "role": "analyzed",
+   "confidence": 0.99,
+   "input_mode": "fulltext_methods"
   }
  ]
 }
