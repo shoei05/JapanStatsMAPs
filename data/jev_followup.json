@@ -4619,6 +4619,14 @@
    "role": "analyzed",
    "confidence": 0.99,
    "input_mode": "fulltext_methods"
+  },
+  {
+   "paper_id": "doi:10.1093/jjco/hyag215",
+   "exposure": "healthcare_cost_insurance",
+   "outcome": "healthcare_cost_insurance",
+   "role": "analyzed",
+   "confidence": 0.95,
+   "input_mode": "abstract_only"
   }
  ]
 }
