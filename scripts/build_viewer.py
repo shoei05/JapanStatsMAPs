@@ -106,6 +106,52 @@ for s in structured:
         "has_effect_estimate": s["has_effect_estimate"], "input_mode": s["input_mode"],
     })
 
+# 同一タイトルで PMC と DOI 等に二重収録された論文を統合する（全文入力の分類結果を優先し、DOI/PMID と sources を統合）
+import re as _re  # noqa: E402
+_by_title = {}
+for _p in papers:
+    _nt = _re.sub(r"[^a-z0-9]+", "", (_p.get("title") or "").lower())
+    _by_title.setdefault(_nt, []).append(_p)
+_dedup = []
+_n_dups_merged = 0
+for _nt, _grp in _by_title.items():
+    if len(_grp) == 1 or not _nt:
+        _dedup.extend(_grp)
+        continue
+    _n_dups_merged += len(_grp) - 1
+    _grp_sorted = sorted(
+        _grp,
+        key=lambda x: (
+            0 if x.get("input_mode") in ("fulltext_methods", "fulltext_body") else 1,
+            0 if x.get("doi") else 1,
+            0 if x.get("pmid") else 1,
+        ),
+    )
+    _best = dict(_grp_sorted[0])
+    # 書誌ID（doi / pmid / article_url / paper_id）は DOI・PMID を持つレコードから補完
+    _with_doi = next((x for x in _grp if x.get("doi")), None)
+    _with_pmid = next((x for x in _grp if x.get("pmid")), None)
+    if _with_doi:
+        _best["doi"] = _with_doi["doi"]
+        _best["paper_id"] = _with_doi["paper_id"]
+        _best["article_url"] = _with_doi["article_url"]
+        if not _best.get("journal_abbreviation") and _with_doi.get("journal_abbreviation"):
+            _best["journal_abbreviation"] = _with_doi["journal_abbreviation"]
+    if _with_pmid and not _best.get("pmid"):
+        _best["pmid"] = _with_pmid["pmid"]
+    # sources と tags は和集合で統合
+    _merged_sources = set()
+    _merged_tags = set(_best.get("tags") or [])
+    for _x in _grp:
+        _merged_sources.update(_x.get("sources") or [])
+        _merged_tags.update(_x.get("tags") or [])
+    _best["sources"] = sorted(_merged_sources, key=list(SOURCES).index)
+    _best["tags"] = sorted(_merged_tags)
+    _dedup.append(_best)
+papers = _dedup
+if _n_dups_merged:
+    print(f"merged duplicate records by normalized title: {_n_dups_merged}")
+
 # 線は association と policy_evaluation。paper_map は association だけを線にするので、型を読み替えて渡す
 for p in papers:
     p["_qt"] = p["question_type"]
