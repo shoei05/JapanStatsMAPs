@@ -4627,6 +4627,14 @@
    "role": "analyzed",
    "confidence": 0.95,
    "input_mode": "abstract_only"
+  },
+  {
+   "paper_id": "doi:10.1080/20523211.2023.2286350",
+   "exposure": "healthcare_workforce_facilities",
+   "outcome": "cancer",
+   "role": "analyzed",
+   "confidence": 0.87,
+   "input_mode": "abstract_only"
   }
  ]
 }
