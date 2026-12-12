@@ -4635,6 +4635,14 @@
    "role": "analyzed",
    "confidence": 0.87,
    "input_mode": "abstract_only"
+  },
+  {
+   "paper_id": "doi:10.1186/s12889-026-29616-y",
+   "exposure": "infectious_disease",
+   "outcome": "infectious_disease",
+   "role": "unknown",
+   "confidence": 0.39,
+   "input_mode": "fulltext_methods"
   }
  ]
 }
