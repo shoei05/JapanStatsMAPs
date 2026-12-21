@@ -4643,6 +4643,14 @@
    "role": "unknown",
    "confidence": 0.39,
    "input_mode": "fulltext_methods"
+  },
+  {
+   "paper_id": "doi:10.1016/j.psychres.2026.117714",
+   "exposure": "covid19_infection",
+   "outcome": "mortality_cause_of_death",
+   "role": "analyzed",
+   "confidence": 0.6,
+   "input_mode": "abstract_only"
   }
  ]
 }
