@@ -4651,6 +4651,22 @@
    "role": "analyzed",
    "confidence": 0.6,
    "input_mode": "abstract_only"
+  },
+  {
+   "paper_id": "doi:10.2188/jea.je20260201",
+   "exposure": "income_poverty",
+   "outcome": "diet_nutrition_obesity",
+   "role": "analyzed",
+   "confidence": 1.0,
+   "input_mode": "abstract_only"
+  },
+  {
+   "paper_id": "doi:10.1186/s12916-026-04858-0",
+   "exposure": "diet_nutrition_obesity",
+   "outcome": "cancer",
+   "role": "analyzed",
+   "confidence": 1.0,
+   "input_mode": "fulltext_methods"
   }
  ]
 }
